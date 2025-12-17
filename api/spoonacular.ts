@@ -1,6 +1,6 @@
 import { Recipe } from "../types/Recipe";
 
-const API_KEY = "412b6b678b544840b661cf4ad11c1a6b";
+const API_KEY = "API_KEY_HERE"; // Replace with API key
 const BASE_URL = "https://api.spoonacular.com";
 
 export async function searchRecipesByIngredients(ingredients: string[]): Promise<Recipe[]> {
