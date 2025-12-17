@@ -1,7 +1,8 @@
-import { View, Text, FlatList, TouchableOpacity } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, Image } from 'react-native';
 import React from 'react';
 import { Recipe } from '../types/Recipe';
 import { globalStyles } from '../styles/Theme';
+ 
 
 export default function ResultsScreen({ route, navigation }: any) {
     const { recipes } = route.params as { recipes: Recipe[] };
@@ -18,6 +19,9 @@ export default function ResultsScreen({ route, navigation }: any) {
                         }
                     >
                         <View style={globalStyles.card}>
+                            {item.image ? (
+                                            <Image source={{ uri: item.image }} style={{ width: 64, height: 64, marginRight: 12, borderRadius: 4 }} />
+                                        ) : null}
                             <Text style={globalStyles.title}>{item.title}</Text>
                             <Text style={globalStyles.subtitle}>Used: {item.usedIngredientCount}</Text>
                             <Text style={globalStyles.subtitle}>Missing: {item.missedIngredientCount}</Text>
@@ -29,3 +33,4 @@ export default function ResultsScreen({ route, navigation }: any) {
         </View>
     );
 }
+

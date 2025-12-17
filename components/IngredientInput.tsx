@@ -10,7 +10,6 @@ type IngredientInputProps = {
 export default function IngredientInput({ value, onChange }: IngredientInputProps) {
     return (
         <View>
-            <Text style={globalStyles.label}>Enter ingredients :</Text>
             <TextInput
                 value={value}
                 onChangeText={onChange}
@@ -20,3 +19,4 @@ export default function IngredientInput({ value, onChange }: IngredientInputProp
         </View>
     );
 }
+
