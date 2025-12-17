@@ -1,6 +1,6 @@
 import { Recipe } from "../types/Recipe";
 
-const API_KEY = "API_KEY_HERE"; // Replace with API key
+const API_KEY = "-"; // Replace with API key
 const BASE_URL = "https://api.spoonacular.com";
 
 export async function searchRecipesByIngredients(ingredients: string[]): Promise<Recipe[]> {
@@ -9,7 +9,8 @@ export async function searchRecipesByIngredients(ingredients: string[]): Promise
 
     const response = await fetch(url);
     if (!response.ok) {
-        throw new Error(`Spoonacular API error ${response.status}`);
+        const text = await response.text().catch(() => '');
+        throw new Error(`Spoonacular API error ${response.status} ${response.statusText}: ${text}`);
     }
 
     const data = await response.json();

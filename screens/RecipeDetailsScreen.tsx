@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Text } from 'react-native';
 import { globalStyles } from '../styles/Theme';
 
-const API_KEY = "API_KEY_HERE"; // Replace with actual API key
+const API_KEY = "-"; // Replace with actual API key
 
 export default function RecipeDetailsScreen({ route }: any) {
     const { recipeId } = route.params as { recipeId: number };
